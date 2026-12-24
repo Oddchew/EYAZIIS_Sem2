@@ -1,0 +1,74 @@
+[
+  {
+    "ts": "2026-10-05T11:39:28",
+    "source": "en_cs_1",
+    "title": "Neural Networks and Deep Learning",
+    "language": "english",
+    "n_sent": 10,
+    "n_kw": 18
+  },
+  {
+    "ts": "2026-10-05T15:00:11",
+    "source": "en_lit_1",
+    "title": "Essay: The Role of Memory in Literature",
+    "language": "english",
+    "n_sent": 10,
+    "n_kw": 18
+  },
+  {
+    "ts": "2026-10-15T18:06:42",
+    "source": "document",
+    "title": "document",
+    "language": "english",
+    "n_sent": 10,
+    "n_kw": 18
+  },
+  {
+    "ts": "2026-10-15T18:07:10",
+    "source": "document",
+    "title": "document",
+    "language": "english",
+    "n_sent": 10,
+    "n_kw": 18
+  },
+  {
+    "ts": "2026-10-20T14:52:00",
+    "source": "Books in Our Life",
+    "title": "Books in Our Life",
+    "language": "english",
+    "n_sent": 10,
+    "n_kw": 18
+  },
+  {
+    "ts": "2026-10-20T14:56:52",
+    "source": "Les quatre saisons",
+    "title": "Les quatre saisons",
+    "language": "english",
+    "n_sent": 10,
+    "n_kw": 18
+  },
+  {
+    "ts": "2026-10-20T14:57:37",
+    "source": "en_cs_1",
+    "title": "Neural Networks and Deep Learning",
+    "language": "english",
+    "n_sent": 10,
+    "n_kw": 18
+  },
+  {
+    "ts": "2026-10-20T14:58:52",
+    "source": "fr_cs_2",
+    "title": "Systèmes distribués",
+    "language": "french",
+    "n_sent": 10,
+    "n_kw": 18
+  },
+  {
+    "ts": "2026-10-20T15:09:16",
+    "source": "fr_cs_2",
+    "title": "Systèmes distribués",
+    "language": "french",
+    "n_sent": 10,
+    "n_kw": 18
+  }
+]

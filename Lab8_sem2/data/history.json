@@ -1,0 +1,119 @@
+[
+  {
+    "ts": "2026-11-18T21:15:20",
+    "source": "Синтез",
+    "title": "Синтез",
+    "language": "de",
+    "voice": "Germany",
+    "slow": false,
+    "chars": 44
+  },
+  {
+    "ts": "2026-11-19T17:07:10",
+    "source": "de_lit_1",
+    "title": "Über Literatur und Stil",
+    "language": "de",
+    "voice": "Germany",
+    "slow": false,
+    "chars": 365
+  },
+  {
+    "ts": "2026-11-19T17:07:54",
+    "source": "Синтез",
+    "title": "Синтез",
+    "language": "de",
+    "voice": "Germany",
+    "slow": false,
+    "chars": 309
+  },
+  {
+    "ts": "2026-11-19T17:07:54",
+    "source": "Синтез",
+    "title": "Синтез",
+    "language": "de",
+    "voice": "Germany",
+    "slow": false,
+    "chars": 309
+  },
+  {
+    "ts": "2026-11-19T17:08:30",
+    "source": "Синтез",
+    "title": "Синтез",
+    "language": "ru",
+    "voice": "Russia",
+    "slow": false,
+    "chars": 130
+  },
+  {
+    "ts": "2026-11-19T17:08:48",
+    "source": "de_lit_1",
+    "title": "Über Literatur und Stil",
+    "language": "de",
+    "voice": "Germany",
+    "slow": false,
+    "chars": 365
+  },
+  {
+    "ts": "2026-11-19T17:08:57",
+    "source": "de_lit_2",
+    "title": "Goethe und die deutsche Klassik",
+    "language": "de",
+    "voice": "Germany",
+    "slow": false,
+    "chars": 373
+  },
+  {
+    "ts": "2026-11-24T17:15:18",
+    "source": "de_lit_1",
+    "title": "Über Literatur und Stil",
+    "language": "de",
+    "voice": "Germany",
+    "slow": false,
+    "chars": 365
+  },
+  {
+    "ts": "2026-11-24T17:38:28",
+    "source": "de_lit_1",
+    "title": "Über Literatur und Stil",
+    "language": "de",
+    "voice": "Germany",
+    "slow": false,
+    "chars": 365
+  },
+  {
+    "ts": "2026-11-24T17:38:50",
+    "source": "Синтез",
+    "title": "Синтез",
+    "language": "de",
+    "voice": "Germany",
+    "slow": false,
+    "chars": 10
+  },
+  {
+    "ts": "2026-11-24T17:38:50",
+    "source": "Синтез",
+    "title": "Синтез",
+    "language": "de",
+    "voice": "Germany",
+    "slow": false,
+    "chars": 10
+  },
+  {
+    "ts": "2026-12-01T17:48:28",
+    "source": "de_lit_1",
+    "title": "Über Literatur und Stil",
+    "language": "de",
+    "voice": "Germany",
+    "slow": false,
+    "chars": 365
+  },
+  {
+    "ts": "2026-12-01T18:21:08",
+    "source": "de_lit_1",
+    "title": "Über Literatur und Stil",
+    "language": "de",
+    "voice": "Germany",
+    "slow": false,
+    "chars": 365
+  }
+]

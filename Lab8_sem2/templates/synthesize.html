@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block title %}Синтезировать — Синтез речи{% endblock %}
+{% block content %}
+<h1>Синтез речи из текста</h1>
+<p class="meta"><b>Вариант 7:</b> немецкий · литература</p>
+
+{% if error %}
+<div class="alert error">{{ error }}</div>
+{% endif %}
+
+<div class="card">
+  <form method="post" action="/synthesize" enctype="multipart/form-data">
+    <label for="text">Текст для озвучивания</label>
+    <textarea id="text" name="text" rows="10" placeholder="Текст auf Deutsch einfügen…">{{ text or '' }}</textarea>
+
+    <label for="file">или загрузите файл (.txt)</label>
+    <input type="file" id="file" name="file" accept=".txt,text/plain">
+
+    <label for="title">Название (необязательно)</label>
+    <input type="text" id="title" name="title" value="Синтез" style="max-width:320px">
+
+    <label for="language">Язык</label>
+    <select id="language" name="language" style="padding:4px; min-width:180px">
+      {% for code, name in languages.items() %}
+      <option value="{{ code }}" {% if code == default_lang %}selected{% endif %}>{{ name }} ({{ code }})</option>
+      {% endfor %}
+    </select>
+
+    <label for="tld">Голос / акцент (tld)</label>
+    <select id="tld" name="tld" style="padding:4px; min-width:220px">
+      {% for code, label in voices.get(default_lang, [('de','Germany')]) %}
+      <option value="{{ code }}" {% if code == default_tld %}selected{% endif %}>{{ label }}</option>
+      {% endfor %}
+    </select>
+
+    <label style="margin-top:12px">
+      <input type="checkbox" name="slow" value="1">
+      Медленный темп (slow)
+    </label>
+
+    <div class="actions">
+      <button type="submit" class="btn primary">Синтезировать и воспроизвести</button>
+    </div>
+  </form>
+</div>
+
+<script>
+  const voices = {{ voices | tojson }};
+  const langSelect = document.getElementById('language');
+  const tldSelect = document.getElementById('tld');
+
+  langSelect.addEventListener('change', function () {
+    const lang = this.value;
+    const list = voices[lang] || [['com', 'Default']];
+    tldSelect.innerHTML = '';
+    list.forEach(function (pair) {
+      const opt = document.createElement('option');
+      opt.value = pair[0];
+      opt.textContent = pair[1];
+      tldSelect.appendChild(opt);
+    });
+  });
+</script>
+{% endblock %}

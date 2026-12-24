@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Анализ речи — вариант 7 (Deutsch / Literatur)</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header>
+  <h1>Система анализа речевого сигнала</h1>
+  <p class="sub">Вариант 7 · немецкий язык · {{ domain }}</p>
+</header>
+
+<main>
+  <section class="panel">
+    <h2>1. Настройки</h2>
+    <div class="row">
+      <label>Естественный язык (ЕЯ)
+        <select id="lang">
+          {% for code, name in languages.items() %}
+          <option value="{{ code }}" {% if code == default_lang %}selected{% endif %}>{{ name }} — {{ code }}</option>
+          {% endfor %}
+        </select>
+      </label>
+      <label>Операция (выбор из списка)
+        <select id="operation">
+          {% for op in operations %}
+          <option value="{{ op.key }}" {% if op.key == default_operation %}selected{% endif %}>{{ op.title }}</option>
+          {% endfor %}
+        </select>
+      </label>
+    </div>
+    <p id="op-hint" class="hint"></p>
+    <label class="check">
+      <input type="checkbox" id="auto-run" {% if auto_analyze %}checked{% endif %}>
+      Автоматически выполнять операцию после паузы в речи
+    </label>
+  </section>
+
+  <section class="panel">
+    <h2>2. Речевой ввод (текст сочинения)</h2>
+    <div class="row">
+      <button id="btn-mic" class="primary">🎙 Начать диктовку</button>
+      <button id="btn-stop" disabled>⏹ Стоп</button>
+      <button id="btn-run">▶ Выполнить операцию</button>
+      <button id="btn-clear" class="ghost">Очистить</button>
+    </div>
+    <p id="status" class="status">Нажмите «Начать диктовку» и прочитайте сочинение вслух.</p>
+    <p class="interim">Промежуточное распознавание: <span id="interim">—</span></p>
+    <textarea id="text" rows="10" placeholder="Здесь появляется распознанный с микрофона текст…"></textarea>
+    <div class="counter"><span id="char-count">0</span> / {{ max_chars }} символов</div>
+  </section>
+
+  <section class="panel">
+    <h2>3. Результат</h2>
+    <p id="result-message">—</p>
+    <div id="cards" class="cards"></div>
+    <div id="extra"></div>
+    <details><summary>Полный ответ (JSON)</summary><pre id="result-data">—</pre></details>
+  </section>
+
+  <section class="panel">
+    <h2>Журнал событий (уведомления)</h2>
+    <ul id="log" class="log"></ul>
+  </section>
+</main>
+
+<div id="toast" class="toast hidden"></div>
+
+<script>
+window.APP = {
+  silenceMs: {{ silence_ms }},
+  maxChars: {{ max_chars }},
+  operations: {{ operations | tojson }}
+};
+</script>
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

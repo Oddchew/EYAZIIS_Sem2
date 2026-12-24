@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}Образцы — Синтез речи{% endblock %}
+{% block content %}
+<h1>Автоматизированная система синтеза речи</h1>
+<p class="meta"><b>Вариант 7:</b> немецкий язык · сочинения по литературе</p>
+
+{% if error %}
+<div class="alert error">{{ error }}</div>
+{% endif %}
+
+<div class="card">
+  <p>
+    Система синтезирует речь по введённому тексту с помощью <b>gTTS</b>
+    (Google Text-to-Speech API). Основной язык варианта — <b>немецкий</b>.
+  </p>
+  <p class="meta">
+    Образцов в коллекции: {{ samples|length }}.
+    Записей в истории: {{ history_count }}.
+  </p>
+</div>
+
+<h2>Образцы текстов (немецкая литература)</h2>
+<table class="data-table">
+  <tr>
+    <th>ID</th>
+    <th>Название</th>
+    <th>Язык</th>
+    <th>Область</th>
+    <th>Превью</th>
+    <th></th>
+  </tr>
+  {% for s in samples %}
+  <tr>
+    <td>{{ s.id }}</td>
+    <td>{{ s.title }}</td>
+    <td>{{ s.language }}</td>
+    <td>{{ s.domain }}</td>
+    <td class="preview-cell" title="{{ s.preview }}">{{ s.preview }}</td>
+    <td>
+      <a class="btn" href="/sample/{{ s.id }}">Синтезировать</a>
+    </td>
+  </tr>
+  {% endfor %}
+</table>
+
+<div class="card" style="margin-top:14px">
+  <p class="meta">
+    Для произвольного текста и настройки голоса / темпа перейдите на страницу
+    <a href="/synthesize">«Синтезировать»</a>.
+  </p>
+</div>
+{% endblock %}

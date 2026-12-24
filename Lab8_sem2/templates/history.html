@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}История — Синтез речи{% endblock %}
+{% block content %}
+<h1>История синтеза</h1>
+
+{% if not history %}
+<div class="card">
+  <p class="meta">История пуста. Выполните синтез на странице «Синтезировать» или выберите образец.</p>
+</div>
+{% else %}
+<table class="data-table">
+  <tr>
+    <th>Время</th>
+    <th>Источник / название</th>
+    <th>Язык</th>
+    <th>Голос</th>
+    <th>Темп</th>
+    <th>Символов</th>
+  </tr>
+  {% for h in history %}
+  <tr>
+    <td>{{ h.ts }}</td>
+    <td>{{ h.title or h.source }}</td>
+    <td>{{ h.language }}</td>
+    <td>{{ h.voice }}</td>
+    <td>{% if h.slow %}slow{% else %}normal{% endif %}</td>
+    <td>{{ h.chars }}</td>
+  </tr>
+  {% endfor %}
+</table>
+{% endif %}
+
+<div class="actions" style="margin-top:12px">
+  <a class="btn" href="/">На главную</a>
+</div>
+{% endblock %}

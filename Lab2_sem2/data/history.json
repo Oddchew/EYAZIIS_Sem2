@@ -1,0 +1,194 @@
+[
+  {
+    "ts": "2026-10-05T14:30:41",
+    "source": "en_history.html",
+    "preview": "\n Computing History \n \n A Brief History of Computing \n The first electronic general-purpose computer was ENIAC, complete",
+    "vote": "english",
+    "methods": {
+      "N-грамм (Out-of-Place)": {
+        "predicted": "english",
+        "scores": {
+          "english": 130235.0,
+          "french": 193540.0
+        },
+        "ms": 2.959
+      },
+      "Алфавитный": {
+        "predicted": "english",
+        "scores": {
+          "english": 0.135467,
+          "french": 0.318583
+        },
+        "ms": 0.457
+      },
+      "Нейросетевой (MLP)": {
+        "predicted": "english",
+        "scores": {
+          "english": 0.998999,
+          "french": 0.001001
+        },
+        "ms": 0.717
+      }
+    }
+  },
+  {
+    "ts": "2026-10-06T12:48:04",
+    "source": "pasted text",
+    "preview": "Je m’appelle Jessica\r\n\r\nJe m’appelle Jessica. Je suis une fille, je suis française et j’ai treize ans. Je vais à l’école",
+    "vote": "french",
+    "methods": {
+      "N-грамм (Out-of-Place)": {
+        "predicted": "french",
+        "scores": {
+          "english": 198528.0,
+          "french": 183019.0
+        },
+        "ms": 1.588
+      },
+      "Алфавитный": {
+        "predicted": "french",
+        "scores": {
+          "english": 0.533988,
+          "french": 0.109089
+        },
+        "ms": 0.302
+      },
+      "Нейросетевой (MLP)": {
+        "predicted": "french",
+        "scores": {
+          "english": 0.004048,
+          "french": 0.995952
+        },
+        "ms": 0.614
+      }
+    }
+  },
+  {
+    "ts": "2026-10-15T17:45:15",
+    "source": "pasted text",
+    "preview": "TryHackMe | The Ultimate Guide to a Level 1 SOC Analyst Interview Skip to main content Learn Practice Compete AI Upskill",
+    "vote": "english",
+    "methods": {
+      "N-грамм (Out-of-Place)": {
+        "predicted": "english",
+        "scores": {
+          "english": 84330.0,
+          "french": 170191.0
+        },
+        "ms": 47.674
+      },
+      "Алфавитный": {
+        "predicted": "english",
+        "scores": {
+          "english": 0.102111,
+          "french": 0.328067
+        },
+        "ms": 12.191
+      },
+      "Нейросетевой (MLP)": {
+        "predicted": "english",
+        "scores": {
+          "english": 0.999305,
+          "french": 0.000695
+        },
+        "ms": 5.417
+      }
+    }
+  },
+  {
+    "ts": "2026-10-15T17:45:38",
+    "source": "pasted text",
+    "preview": "TryHackMe | The Ultimate Guide to a Level 1 SOC Analyst Interview Skip to main content Learn Practice Compete AI Upskill",
+    "vote": "english",
+    "methods": {
+      "N-грамм (Out-of-Place)": {
+        "predicted": "english",
+        "scores": {
+          "english": 84330.0,
+          "french": 170191.0
+        },
+        "ms": 39.322
+      },
+      "Алфавитный": {
+        "predicted": "english",
+        "scores": {
+          "english": 0.102111,
+          "french": 0.328067
+        },
+        "ms": 9.249
+      },
+      "Нейросетевой (MLP)": {
+        "predicted": "english",
+        "scores": {
+          "english": 0.999305,
+          "french": 0.000695
+        },
+        "ms": 8.093
+      }
+    }
+  },
+  {
+    "ts": "2026-10-15T17:49:50",
+    "source": "pasted text",
+    "preview": "TryHackMe | The Ultimate Guide to a Level 1 SOC Analyst Interview Skip to main content Learn Practice Compete AI Upskill",
+    "vote": "english",
+    "methods": {
+      "N-грамм (Out-of-Place)": {
+        "predicted": "english",
+        "scores": {
+          "english": 84330.0,
+          "french": 170191.0
+        },
+        "ms": 57.878
+      },
+      "Алфавитный": {
+        "predicted": "english",
+        "scores": {
+          "english": 0.102111,
+          "french": 0.328067
+        },
+        "ms": 13.052
+      },
+      "Нейросетевой (MLP)": {
+        "predicted": "english",
+        "scores": {
+          "english": 0.999305,
+          "french": 0.000695
+        },
+        "ms": 8.905
+      }
+    }
+  },
+  {
+    "ts": "2026-10-15T17:56:46",
+    "source": "pasted text",
+    "preview": "TryHackMe | The Ultimate Guide to a Level 1 SOC Analyst Interview Skip to main content Learn Practice Compete AI Upskill",
+    "vote": "english",
+    "methods": {
+      "N-грамм (Out-of-Place)": {
+        "predicted": "english",
+        "scores": {
+          "english": 84330.0,
+          "french": 170191.0
+        },
+        "ms": 58.022
+      },
+      "Алфавитный": {
+        "predicted": "english",
+        "scores": {
+          "english": 0.102111,
+          "french": 0.328067
+        },
+        "ms": 13.043
+      },
+      "Нейросетевой (MLP)": {
+        "predicted": "english",
+        "scores": {
+          "english": 0.999305,
+          "french": 0.000695
+        },
+        "ms": 9.023
+      }
+    }
+  }
+]

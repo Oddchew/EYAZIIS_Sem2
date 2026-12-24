@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Результат — Синтез речи{% endblock %}
+{% block content %}
+<h1>Результат синтеза</h1>
+
+<div class="card">
+  <p><b>{{ result.title }}</b></p>
+  <p class="meta">
+    Язык: <span class="lang-tag">{{ result.language_name }} ({{ result.language }})</span> ·
+    Голос: {{ result.voice_label }} ·
+    Темп: {% if result.slow %}медленный{% else %}обычный{% endif %} ·
+    Символов: {{ result.char_count }}
+  </p>
+</div>
+
+<div class="card">
+  <h2>Воспроизведение</h2>
+  <audio controls autoplay style="width:100%; max-width:480px">
+    <source src="data:audio/mpeg;base64,{{ audio_b64 }}" type="audio/mpeg">
+    Ваш браузер не поддерживает элемент audio.
+  </audio>
+  <p class="meta" style="margin-top:8px">
+    <a class="btn" download="{{ result.title|replace(' ', '_') }}.mp3"
+       href="data:audio/mpeg;base64,{{ audio_b64 }}">Скачать MP3</a>
+  </p>
+</div>
+
+<div class="card">
+  <h2>Исходный текст</h2>
+  <pre class="preview">{{ result.text }}</pre>
+</div>
+
+<div class="actions">
+  <a class="btn" href="/synthesize">Новый синтез</a>
+  <a class="btn" href="/">К образцам</a>
+  <a class="btn" href="/history">История</a>
+</div>
+{% endblock %}

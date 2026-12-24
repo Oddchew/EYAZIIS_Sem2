@@ -1,0 +1,8 @@
+Title: Goethe und die deutsche Klassik
+Language: de
+Domain: literature
+
+Johann Wolfgang von Goethe gilt als einer der bedeutendsten Dichter der deutschen Literatur.
+Seine Werke, darunter Faust und die Leiden des jungen Werthers, prägen bis heute das
+kulturelle Gedächtnis. Die Weimarer Klassik verband antike Vorbilder mit humanistischen Idealen.
+Goethe und Schiller schufen gemeinsam ein Erbe, das Sprache und Denken einer ganzen Epoche formte.

@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Машинный переводчик</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="page">
+    <header class="header">
+      <div class="header-inner">
+        <h1>Машинный переводчик</h1>
+      </div>
+      <nav>
+        <a href="{{ url_for('index') }}" class="nav-link active">Перевод</a>
+        <a href="{{ url_for('dictionary_page') }}" class="nav-link">Словарь</a>
+      </nav>
+    </header>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <div class="flash-area">
+          {% for cat, msg in messages %}
+            <div class="flash flash-{{ cat }}">{{ msg }}</div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+
+    <main>
+      <form method="post" class="card">
+        <label for="text" class="label">Исходный текст (английский)</label>
+        <textarea id="text" name="text" rows="6" placeholder="Введите текст на английском языке">{{ text }}</textarea>
+
+        <div class="mode-row">
+          <label class="label">Метод машинного перевода:</label>
+          <div class="mode-options">
+            {% for key, name in modes.items() %}
+            <label class="mode-option">
+              <input type="radio" name="mode" value="{{ key }}"
+                     {% if key == selected_mode %}checked{% endif %}>
+              <span>{{ name }}</span>
+            </label>
+            {% endfor %}
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button type="submit" name="action" value="translate" class="btn btn-primary">Перевести</button>
+          <button type="submit" name="action" value="example" class="btn btn-ghost">Пример текста</button>
+          <button type="submit" name="action" value="clear" class="btn btn-ghost">Очистить</button>
+          {% if result %}
+            <a href="{{ url_for('download') }}" class="btn btn-secondary">Скачать .txt</a>
+          {% endif %}
+        </div>
+      </form>
+
+      {% if result %}
+        <section class="card result-card">
+          <div class="stats">
+            <span>Метод: <strong>{{ result.mode_name }}</strong></span>
+            <span>Слов: <strong>{{ result.total }}</strong></span>
+            <span>Переведено: <strong>{{ result.translated }}</strong></span>
+            <span>Не найдено: <strong>{{ result.not_found }}</strong></span>
+          </div>
+
+          <h2 class="section-title">Перевод</h2>
+          <div class="translation-box">{{ result.translation }}</div>
+        </section>
+
+        <section class="card">
+          <div class="tabs">
+            <button type="button" class="tab active" data-tab="freq">Частотный список</button>
+            <button type="button" class="tab" data-tab="tree">Синтаксическое дерево</button>
+            <button type="button" class="tab" data-tab="info">О методе</button>
+          </div>
+
+          <div id="panel-freq" class="tab-panel active">
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Слово (EN)</th>
+                    <th>Перевод (RU)</th>
+                    <th>Тег</th>
+                    <th>Часть речи</th>
+                    <th>Частота</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {% for row in result.freq_rows %}
+                  <tr>
+                    <td>{{ row.word }}</td>
+                    <td>{{ row.ru }}</td>
+                    <td class="mono">{{ row.pos }}</td>
+                    <td>{{ row.pos_ru }}</td>
+                    <td class="center">{{ row.freq }}</td>
+                  </tr>
+                  {% endfor %}
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div id="panel-tree" class="tab-panel">
+            <div class="tree-controls">
+              <label for="sentence">Предложение:</label>
+              <select id="sentence">
+                {% for s in result.sentences %}
+                  <option value="{{ s }}">{{ s[:90] }}{% if s|length > 90 %}…{% endif %}</option>
+                {% endfor %}
+              </select>
+              <button type="button" id="btn-tree" class="btn btn-primary btn-sm">Построить дерево</button>
+            </div>
+            <pre id="tree-out" class="tree-out">Нажмите «Построить дерево» для отображения разбора.</pre>
+            <p id="tree-msg" class="tree-msg"></p>
+          </div>
+
+          <div id="panel-info" class="tab-panel">
+            <div class="method-info">
+              {% if result.mode == "direct" %}
+                <h3>Прямой (пословный) перевод</h3>
+                <p>Системы прямого перевода обеспечивают результаты, близкие к пословному переводу.
+                Операция перевода требует минимума преобразований: исходный текст постепенно
+                превращается в текст на выходном языке путём замены всех его элементов, найденных
+                в словаре, на переводные эквиваленты. Никакая переводная модель не используется
+                за исключением переводных (в основном лексических) соответствий. Принимается во
+                внимание лишь локальный контекст.</p>
+              {% elif result.mode == "transfer" %}
+                <h3>Перевод с трансфером</h3>
+                <p>В системах с трансфером переводные соответствия устанавливаются не «прямым»
+                способом, а только после того, как в результате анализа для каждого предложения
+                будет выявлена его синтаксическая структура. Анализ и синтез независимы.
+                Анализ ведётся в категориях входного языка, а синтез — в категориях выходного
+                языка; связь между этапами обеспечивается введением особого этапа межъязыковых
+                операций (собственно перевода, трансфера).</p>
+                <p><strong>Реализованные правила трансфера:</strong></p>
+                <ul>
+                  <li>Опущение артиклей (the, a, an)</li>
+                  <li>Обработка конструкции of + NP</li>
+                  <li>Преобразование be/is/are + Adj → «является» + Adj</li>
+                  <li>Сохранение порядка SVO</li>
+                </ul>
+              {% elif result.mode == "interlingua" %}
+                <h3>Перевод через язык-посредник (интерлингва)</h3>
+                <p>Перевод осуществляется с помощью семантического языка-посредника,
+                универсального для разных пар естественных языков. Исходный текст анализируется
+                до абстрактного семантического представления (пропозиции: предикат + аргументы
+                + модификаторы), после чего из этого представления синтезируется текст на
+                целевом языке.</p>
+                <p><strong>Структура интерлингвы:</strong> список пропозиций вида
+                {pred, args[], mods[]}.</p>
+              {% elif result.mode == "knowledge" %}
+                <h3>Перевод, основанный на знаниях</h3>
+                <p>Такие СМП в качестве отдельного компонента включают экстралингвистические
+                знания (знания о предметной области), которые могут иметь те же формы
+                представления, что и собственно лингвистическая информация. Используются
+                концептуальные сети знаний по медицине и искусству.</p>
+                <p><strong>Возможности:</strong></p>
+                <ul>
+                  <li>Автоматическое определение доминирующей предметной области</li>
+                  <li>Предпочтительные переводы концептов из сети знаний</li>
+                  <li>Fallback на общий словарь при отсутствии концепта</li>
+                </ul>
+              {% endif %}
+            </div>
+          </div>
+        </section>
+      {% endif %}
+    </main>
+
+  </div>
+
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
